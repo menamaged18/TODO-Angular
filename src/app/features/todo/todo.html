@@ -1,0 +1,39 @@
+<div class="todo-container">
+  <h2>✨ My Tasks</h2>
+
+  <div class="input-group">
+    <input
+      type="text"
+      placeholder="What needs to be done?"
+      [value]="newTodo()"
+      (input)="newTodo.set($any($event.target).value)"
+      (keyup.enter)="addTodo()"
+    />
+    <button class="add-btn" (click)="addTodo()">Add Task</button>
+  </div>
+
+  <ul class="todo-list">
+    <li *ngFor="let todo of todos()" class="todo-item">
+      <label class="checkbox-container">
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)"
+        />
+        <span class="checkmark"></span>
+      </label>
+
+      <span class="todo-text" [class.done]="todo.completed">
+        {{ todo.title }}
+      </span>
+
+      <button class="delete-btn" (click)="deleteTodo(todo.id)" title="Delete Task">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg>
+      </button>
+    </li>
+  </ul>
+  
+  <div class="footer" *ngIf="todos().length > 0">
+    Total Tasks: {{ todos().length }}
+  </div>
+</div>
